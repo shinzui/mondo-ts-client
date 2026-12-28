@@ -1,18 +1,20 @@
 import { make } from "../src/index.js"
+
 const api = make({ baseUrl: "http://localhost" })
-void api.createWidget({ name: "One" })
 // @ts-expect-error required path parameter
-void api.getWidget()
+void api.getInstrument()
 // @ts-expect-error required body field
-void api.createWidget({})
+void api.createInstrument({ title: "Team survey" })
+
 async function example() {
-  const response = await api.getWidget("one")
-  if (response.status === 404) {
-    const message: string = response.data.message
+  const result = await api.getInstrument("one")
+  if (result.status === 404) {
+    const code: string = result.data.code
     // @ts-expect-error wrong status branch
-    void response.data.id
-    return message
+    void result.data.instrumentId
+    return code
   }
-  return response.data.id
+  if (result.status === 200) return result.data.instrumentId
+  return undefined
 }
 void example

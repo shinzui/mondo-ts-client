@@ -23,6 +23,8 @@ in Schema.Project::{
     , apiSource = Some Schema.ApiSource::{
       , project = "shinzui/mondo"
       , projectRef = Some source
+      , specPath = Some "docs/openapi.json"
+      , api = Some "mondo-api"
       }
     } ]
   , dependencies = [ "shinzui/mondo" ]

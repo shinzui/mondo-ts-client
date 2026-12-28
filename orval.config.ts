@@ -2,7 +2,7 @@ import { defineConfig } from "orval"
 
 export default defineConfig({
   client: {
-    input: process.env.OPENAPI_INPUT ?? "openapi.yaml",
+    input: process.env.OPENAPI_INPUT ?? "provider-schema/docs/openapi.json",
     output: {
       target: "src/generated/api.ts",
       client: "fetch",

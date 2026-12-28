@@ -1,4 +1,4 @@
-const schema = "openapi.yaml"
+const schema = "provider-schema/docs/openapi.json"
 const mode = process.argv[2] ?? "generate"
 if (!["generate", "check", "validate"].includes(mode))
   throw new Error("Expected generate, check, or validate")

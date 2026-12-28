@@ -1,38 +1,32 @@
 # mondo-ts-client
 
-TypeScript client for the Mondo API
+TypeScript client for the mondo-api API. The pinned provider commit and schema inputs are in [openapi-source.json](openapi-source.json).
 
-Run `just install`, `just generate`, and `just check` inside `nix develop`.
-The input is `openapi.yaml`; commit the resulting `bun.lock`.
-Generation uses Orval 8.46.0 directly and writes `src/generated/api.ts`.
-Redocly checks the source document. There is no custom schema subset or output rewriting.
+[Provider](mori://shinzui/mondo)
 
-```typescript
-import { make } from 'mondo-ts-client'
+```ts
+import { make } from "mondo-ts-client"
 
-const api = make({ baseUrl: 'https://api.example.com' })
-const response = await api.getWidget('one')
-if (response.status === 200) console.log(response.data.name)
-else console.log(response.data.message)
+const api = make({
+  baseUrl: "https://service.example",
+  headers: { Authorization: `Bearer ${token}` },
+})
+const result = await api.createInstrument(
+  { title: "Team survey", identityPolicy: "attributed" },
+  { headers: { "Idempotency-Key": crypto.randomUUID() } },
+)
+if (result.status === 201) console.log(result.data.instrumentId)
 ```
 
-`make` only supplies a per-instance base URL, default headers and optional fetch implementation.
-Generated operations and models are also exported directly. Declared HTTP errors are returned as
-status-discriminated results. The client uses standard Orval behavior; TypeScript types do not
-validate server payloads at runtime. There is no runtime validation dependency.
+## Headers
 
-`just generated-check` runs Orval's native `--outdated` check without rewriting output.
-`just check` runs freshness, typechecking, tests, lint, formatting checks and build.
-`just build` emits ESM and declarations to `dist/`, suitable for Node or Bun consumers.
-The shared shell supplies TypeScript 7+, selected by `scripts/compiler.ts`.
-The generator's private compiler dependencies do not select the project compiler.
+The generated signatures leave out header parameters, so the compiler does not ask for them. Pass them in the last argument:
 
-Replace the example tests and usage with operations from your schema. A custom schema must already
-exist; only the default `openapi.yaml` receives example content. Inspect Orval diagnostics directly.
+- `Idempotency-Key` is required by most operations that change data. Reuse the same key when retrying a request.
+- `Mondo-Link` carries a link holder's credential on the `/link/*` operations, which take no bearer token.
 
-If seeded, `mori.dhall` records the client and its source project. Set `apiSource.api` to the
-provider's declared API name as needed; it defaults to the provider's single API. The local
-input path is independent of the provider's spec path. Run `mori validate` and register separately.
+## Scope
 
-Configs, source, helpers and tests are project-owned seeds. Seihou updates preserve your edits.
-Generated output, `dist/` and `bun.lock` are command products. Put Nix extensions in `flake.module.nix`.
+This client covers `docs/openapi.json`. The separate public form endpoint, `docs/openapi-public.json`, is not included.
+
+Run `nix develop`, then `just install`, `just generate`, and `just check`.
