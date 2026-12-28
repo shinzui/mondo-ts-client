@@ -1,0 +1,105 @@
+{
+  "archives": {
+    "typescript@7.0.2": {
+      "name": "typescript",
+      "url": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+      "hash": "sha256-2iUT9LlRdtbd6LUaq3r+ipJ2VsnSdzaXk/d/flk3HAg="
+    },
+    "@typescript/typescript-darwin-arm64@7.0.2": {
+      "name": "@typescript/typescript-darwin-arm64",
+      "url": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz",
+      "hash": "sha256-kC4v4c8HmRmO+QLGuMMQpFD+9immurpB1FZB73XATr0="
+    },
+    "@typescript/typescript-linux-arm64@7.0.2": {
+      "name": "@typescript/typescript-linux-arm64",
+      "url": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.0.2.tgz",
+      "hash": "sha256-yD2TGsnddUnN5ucSRqqdapgShDAj3z4nf+O13PQd0Oo="
+    },
+    "@typescript/typescript-linux-x64@7.0.2": {
+      "name": "@typescript/typescript-linux-x64",
+      "url": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.0.2.tgz",
+      "hash": "sha256-fsrW9nN36DGFY2erBi7zlPIVBqYRQFv4rA/wOTSGN9M="
+    },
+    "oxlint@1.95.0": {
+      "name": "oxlint",
+      "url": "https://registry.npmjs.org/oxlint/-/oxlint-1.95.0.tgz",
+      "hash": "sha256-IDnYg0ZAi3Mv5+8lm7c7XdXn25b4rh57U/Ez53870yY="
+    },
+    "@oxlint/binding-darwin-arm64@1.95.0": {
+      "name": "@oxlint/binding-darwin-arm64",
+      "url": "https://registry.npmjs.org/@oxlint/binding-darwin-arm64/-/binding-darwin-arm64-1.95.0.tgz",
+      "hash": "sha256-uO2sqqmPe9Bf0rFGzuU/gxi+yiqF4Dwm/N+ODh5buwA="
+    },
+    "@oxlint/binding-linux-arm64-gnu@1.95.0": {
+      "name": "@oxlint/binding-linux-arm64-gnu",
+      "url": "https://registry.npmjs.org/@oxlint/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.95.0.tgz",
+      "hash": "sha256-MFsxRXcuTcLneg9roNr4YHYh+pktM4w2UmslrEXVUmo="
+    },
+    "@oxlint/binding-linux-x64-gnu@1.95.0": {
+      "name": "@oxlint/binding-linux-x64-gnu",
+      "url": "https://registry.npmjs.org/@oxlint/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.95.0.tgz",
+      "hash": "sha256-OdsuTPmD3ygNn4SBiYfaUlVqxs1OS642h+D7cOpOwRg="
+    },
+    "oxfmt@0.80.0": {
+      "name": "oxfmt",
+      "url": "https://registry.npmjs.org/oxfmt/-/oxfmt-0.80.0.tgz",
+      "hash": "sha256-Juu21DJm67JiXqSd3DVN+lB/7G8Tmb5jE4/8G8BawMU="
+    },
+    "tinypool@2.2.0": {
+      "name": "tinypool",
+      "url": "https://registry.npmjs.org/tinypool/-/tinypool-2.2.0.tgz",
+      "hash": "sha256-2Qys98IAg04V3ZtWUZW7kEo0giH41m9rZxkMf/D51pU="
+    },
+    "@oxfmt/binding-darwin-arm64@0.80.0": {
+      "name": "@oxfmt/binding-darwin-arm64",
+      "url": "https://registry.npmjs.org/@oxfmt/binding-darwin-arm64/-/binding-darwin-arm64-0.80.0.tgz",
+      "hash": "sha256-tf5gPQ2jjAw+9AXxgV0/JywUViTpaUeL7x9g8euZGgw="
+    },
+    "@oxfmt/binding-linux-arm64-gnu@0.80.0": {
+      "name": "@oxfmt/binding-linux-arm64-gnu",
+      "url": "https://registry.npmjs.org/@oxfmt/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-0.80.0.tgz",
+      "hash": "sha256-vQV3ibhYtzkGjmmswVzLenIKYbxuII2F0+7Vg4Q8aWc="
+    },
+    "@oxfmt/binding-linux-x64-gnu@0.80.0": {
+      "name": "@oxfmt/binding-linux-x64-gnu",
+      "url": "https://registry.npmjs.org/@oxfmt/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.80.0.tgz",
+      "hash": "sha256-0S1rTyVObBXsXkrzr/gTftaTXMmHvAs5cOQx0NKZzzc="
+    }
+  },
+  "tools": {
+    "typescript": {
+      "version": "7.0.2",
+      "common": [
+        "typescript@7.0.2"
+      ],
+      "bindings": {
+        "aarch64-darwin": "@typescript/typescript-darwin-arm64@7.0.2",
+        "aarch64-linux": "@typescript/typescript-linux-arm64@7.0.2",
+        "x86_64-linux": "@typescript/typescript-linux-x64@7.0.2"
+      }
+    },
+    "oxlint": {
+      "version": "1.95.0",
+      "common": [
+        "oxlint@1.95.0"
+      ],
+      "bindings": {
+        "aarch64-darwin": "@oxlint/binding-darwin-arm64@1.95.0",
+        "aarch64-linux": "@oxlint/binding-linux-arm64-gnu@1.95.0",
+        "x86_64-linux": "@oxlint/binding-linux-x64-gnu@1.95.0"
+      }
+    },
+    "oxfmt": {
+      "version": "0.80.0",
+      "common": [
+        "oxfmt@0.80.0",
+        "tinypool@2.2.0"
+      ],
+      "bindings": {
+        "aarch64-darwin": "@oxfmt/binding-darwin-arm64@0.80.0",
+        "aarch64-linux": "@oxfmt/binding-linux-arm64-gnu@0.80.0",
+        "x86_64-linux": "@oxfmt/binding-linux-x64-gnu@0.80.0"
+      }
+    }
+  }
+}
